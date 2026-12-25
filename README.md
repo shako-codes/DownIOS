@@ -1,4 +1,3 @@
-cat > README.md <<'EOF'
 # Downios
 
 A native macOS desktop weather experience built with Swift and SwiftUI.
