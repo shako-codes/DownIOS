@@ -104,8 +104,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             contentRect: NSRect(
                 x: 0,
                 y: 0,
-                width: 560,
-                height: 380
+                width: 460,
+                height: 310
             ),
             styleMask: [
                 .titled,
@@ -129,4 +129,5 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         window.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
     }
+
 }

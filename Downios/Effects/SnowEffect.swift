@@ -43,7 +43,9 @@ struct SnowEffectView: View {
 
     @ObservedObject var settings: DowniosSettings
 
-    @State private var snowflakes: [Snowflake] = []
+    // Keep a stable maximum field; the selected prefix changes with intensity.
+    // This avoids state storage in the continuously-rendered overlay.
+    private let snowflakes = Snowflake.generate(count: 400)
 
     var body: some View {
 
@@ -65,7 +67,7 @@ struct SnowEffectView: View {
                     + sin(time * 0.43) * 8
                 ) * settings.wind.multiplier
 
-                for flake in snowflakes {
+                for flake in snowflakes.prefix(settings.intensity.particleCount) {
 
                     let height = size.height
 
@@ -99,20 +101,8 @@ struct SnowEffectView: View {
                 }
             }
         }
-        .onAppear {
-            regenerateSnow()
-        }
-        .onChange(of: settings.intensity) { _, _ in
-            regenerateSnow()
-        }
         .allowsHitTesting(false)
         .ignoresSafeArea()
     }
 
-    private func regenerateSnow() {
-
-        snowflakes = Snowflake.generate(
-            count: settings.intensity.particleCount
-        )
-    }
 }

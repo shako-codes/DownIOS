@@ -52,7 +52,10 @@ final class DesktopOverlayController {
             ]
 
             window.contentView = NSHostingView(
-                rootView: SnowEffectView(settings: settings)
+                rootView: ZStack {
+                    RainEffectView(settings: settings)
+                    SnowEffectView(settings: settings)
+                }
             )
 
             window.orderFrontRegardless()
